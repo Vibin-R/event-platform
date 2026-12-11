@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/wix-madefor-text";
+
+@theme {
+  --font-sans: "Wix Madefor Text Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /* Primary blue: links, active tabs, checkboxes, main buttons. */
+  --color-brand-50: #eef5fd;
+  --color-brand-100: #dceafb;
+  --color-brand-200: #b9d5f6;
+  --color-brand-300: #8ab8ef;
+  --color-brand-400: #5497e6;
+  --color-brand-500: #2d7fde;
+  --color-brand-600: #1f6fd0;
+  --color-brand-700: #1a5cad;
+
+  /* Cyan accent: progress bars and the logo dot. */
+  --color-accent: #17b0e0;
+
+  /* Grey surfaces. */
+  --color-canvas: #ececec;
+  --color-surface: #f7f7f7;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-neutral-900 antialiased;
+  }
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  select {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-900 transition
+      placeholder:text-neutral-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none
+      disabled:bg-neutral-100;
+  }
+  .input[aria-invalid="true"] {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-100;
+  }
+  .card {
+    @apply rounded-xl border border-neutral-200/80 bg-white shadow-xs;
+  }
+  .drawer[open] {
+    animation: slide-in 0.22s ease-out;
+  }
+  @keyframes slide-in {
+    from {
+      transform: translateX(40px);
+      opacity: 0;
+    }
+  }
+  /* The large white sheet that page content sits on. */
+  .panel {
+    @apply rounded-2xl border border-neutral-200/80 bg-white p-4 sm:p-5;
+  }
+}
